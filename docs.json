@@ -39,7 +39,8 @@
         "group": "Brands",
         "pages": [
           "brands/brand-profiles",
-          "brands/knowledge-base"
+          "brands/knowledge-base",
+          "brands/client-onboarding"
         ]
       },
       {
@@ -79,6 +80,7 @@
           "ai-agent/overview",
           "ai-agent/permissions",
           "ai-agent/approvals",
+          "ai-agent/meta-ads",
           "ai-agent/model-tiers",
           "ai-agent/memory",
           "ai-agent/skills",

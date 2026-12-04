@@ -1,6 +1,6 @@
 ---
 title: "Tasks"
-description: "Keep every brand's to-do list in one place: status, priority, platform, who is on it and when it is due, with a board, saved views, sub-tasks, repeats, pictures, comments, @-mentions, public links and email when a teammate gives you a task or mentions you."
+description: "Keep every brand's to-do list in one place: status, priority, platform, who is on it and when it is due, with a board, saved views, sub-tasks, repeats, pictures, custom fields, comments, @-mentions, public links and email when a teammate gives you a task or mentions you."
 ---
 
 Every brand has its own task list, shared with everyone on your account.
@@ -25,6 +25,8 @@ To change many tasks at once, tick the box at the start of each row (Shift+click
 
 ## Filters and saved views
 
+Every quick change is confirmed. When you change a task's status, priority, people or due date (from the list, the board, the open task, a sub-task tick, a project page or the bar for several tasks), a message at the bottom right says so once it is saved, for example "Set to In progress" with the task's name, or "5 tasks set to In progress". Press **Undo** on it to put things back. Changing the same task again replaces the earlier message. If a change could not be saved, you see why and the old value comes back.
+
 Filter by status, priority, person, platform, project and due date, including any day or range you pick on a calendar.
 
 The **Tasks / Projects** switch at the top of the page shows the brand's [projects](/collaborate/projects) instead of its tasks.
@@ -40,6 +42,8 @@ Change the filters while a view is open and **Save** updates it, or **Save as ne
 ## Open a task
 
 Click anywhere on a task's row (or its card) and the task slides in from the right, over the list. The **×** at the top (or Escape) closes it and leaves the list exactly as you left it, filters included.
+
+Tasks made with Repeat or Make a copy can share a title. Wherever one task names another (the parent above a sub-task, the original of a duplicate, the Sub-task of… and Duplicate of… searches, and the @ menu), the task shows its status and its due date, or the day it was created when it has none, so you can tell them apart.
 
 The task bar holds the actions you use most: **Ask Raddivus**, **Share** and the step counter. The less-used actions sit in the **…** menu at the end of the bar: **Open as full page** (or **Open as panel**, when the task is already a full page), **Turn into project** on a task with sub-tasks (it makes a [project](/collaborate/projects#turn-a-task-into-a-project) from the task) and **Delete task**. To delete, press **Delete task** once, then press **Confirm delete**. Nothing is deleted on the first press.
 
@@ -109,6 +113,32 @@ A mentioned teammate hears about it in two places:
 - **Email**, with the first few lines of the comment and a link to the task.
 
 Mentioning yourself sends nothing. Editing a comment only tells someone newly added to it. Mentions only ever point at people on your account and things on the same brand.
+
+## Custom fields
+
+On the VIP plan, each brand can give its tasks their own fields, so a long caption, a hook, a call to action or a reviewer gets its own place instead of filling up the brief. **Cost:** free, no credits.
+
+**Add one.** Open a task, click **Add field** under the task's details, pick a type and type its name in place. Enter saves it, Escape cancels. The field now belongs to every task of that brand.
+
+There are ten types:
+
+- **Text** and **Link** for one line (a link starts with http:// or https://).
+- **Long text** for up to 50,000 characters, with a live counter, a **Copy** button and @-mentions. Long fields sit under the brief, each with its own heading. To write in more room, select **Open full size** at the bottom right of the field (or the brief): the same text opens in a large window with the task linked under its name.
+- **Dropdown** (one option) and **Labels** (several), with coloured options you name. Name an option and press **Enter** to save it and start the next one; a small spinner shows while it saves. Reorder the options by dragging the handle at the start of each row, or with Alt+Up and Alt+Down.
+- **Date**, **Number**, **Checkbox** and **Person** (people on your account).
+- **Files** for pictures (JPEG, PNG, WebP or GIF, up to 10 MB each, 20 per field), each shown as a small preview.
+
+**Manage a field** from its name in any task. A long name is cut to fit; point at it or tab to it to read it whole, or drag the thin line after the names to make the column wider (your browser remembers the width). From the name you can rename it, say what goes in it, edit its options, **pin** it so it shows even when empty, or archive it. The **Fields** button beside Tasks and Projects lists every field of the brand: drag to reorder, see archived fields and restore them, or add a new one. Without VIP the list is read only. Archiving keeps the values; restoring brings them back.
+
+**Empty fields** fold under "Show N empty fields" so a task stays short. Changes show in the task's activity ("changed Caption"), never the value itself. **Make a copy** copies field values, and a repeat that makes a fresh copy copies them when **Brief and fields** is ticked.
+
+**Private fields.** The account owner or an admin can make a field private and pick who sees it: admins always, and any of members, guests or named people. A private field shows a lock where its type icon was. Everyone else never sees the field, its value or its activity, in the app, on guest pages, through a connected assistant or when asking Raddivus about the task.
+
+**Who can change fields.** The owner, admins and members can add and change fields; guests only read the fields shared with them. On a public link, filled text, numbers, dates, options, checkboxes and links show as read-only text; pictures, people and private fields never do.
+
+<Info>
+  Without VIP, a brand that already has fields keeps them visible and copyable, but nothing can be added or changed until the account is on VIP again. **Add field** still opens its list of types, each marked with a lock and "VIP only"; picking one opens the plans. The brief keeps its own limit and is never changed by a field.
+</Info>
 
 ## Links
 

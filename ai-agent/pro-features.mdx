@@ -25,6 +25,8 @@ For multi-step requests, the agent creates a numbered plan before executing. Eac
 
 The agent can hand off data-gathering tasks to a faster assistant that runs in parallel. Steps handled this way show a "Sub-Agent" badge. The main agent collects all results and synthesizes them into a single recommendation, which makes comprehensive account audits faster without sacrificing depth.
 
+Helper steps use credits by usage, the same way and at the same rate as the rest of the chat, and are added to that reply's cost. A helper step that fails costs nothing, and the plan shows "This step could not be completed." under it.
+
 ## When to reach for Max
 
-Use Max for requests like "Audit my entire account and give me a full optimization plan" or "Create a campaign strategy for next month based on what's worked so far." For quick, bounded questions, the Pro or Lite tiers are faster and cost less per message.
+Use Max for requests like "Audit my entire account and give me a full optimization plan" or "Create a campaign strategy for next month based on what's worked so far." For quick, bounded questions, the Pro or Lite tiers are faster and cost less per message. Max costs more per request because thinking, planning and helper steps are all billed by usage.

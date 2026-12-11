@@ -25,7 +25,7 @@ For multi-step requests, the agent creates a numbered plan before executing. Eac
 
 The agent can hand off data-gathering tasks to a faster assistant that runs in parallel. Steps handled this way show a "Sub-Agent" badge. The main agent collects all results and synthesizes them into a single recommendation, which makes comprehensive account audits faster without sacrificing depth.
 
-Helper steps use credits by usage, the same way and at the same rate as the rest of the chat, and are added to that reply's cost. A helper step that fails costs nothing, and the plan shows "This step could not be completed." under it.
+Helper steps use credits by usage, the same way and at the same rate as the rest of the chat, and are added to that reply's cost. A typical helper step costs about 1 to 2 credits, so a Max audit that uses the helper usually adds about 3 to 5 credits. A helper step that fails costs nothing, and the plan shows "This step could not be completed." under it.
 
 ## When to reach for Max
 

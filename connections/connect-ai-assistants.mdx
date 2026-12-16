@@ -1,11 +1,11 @@
 ---
-title: "Connect Raddivus to Claude, Claude Code, Cursor and Perplexity"
-description: "Use your brands, folders, tasks, projects and the Ad Generator from the AI assistant you already work in. Free to connect on every plan; generating costs the same credits as in Raddivus."
+title: "Connect Raddivus to Claude, Claude Code, Codex, Cursor and Perplexity"
+description: "Use your brands, folders, tasks, projects and the Ad Generator from the AI assistant you already work in. Free to connect on every plan. Generating costs 1 credit per image, or 2 credits per image when a reference photo is attached."
 ---
 
 You can connect Raddivus to an AI assistant and ask it things like "list my brands", "make two 4:5 ads for Nordic Bakery about the autumn menu" or "what is overdue for Nordic Bakery, and give the photo tasks to Maya". The assistant works as you: it sees what you can see in Raddivus and nothing else.
 
-Connecting is **free on every plan, including the free trial**. Generating costs exactly what it costs in Raddivus: **1 credit per image**, and **1 credit** to make a new version of an ad. Everything else is free: browsing your brands, folders and Knowledge Base, managing tasks and projects, and adding or editing Knowledge Base documents.
+Connecting is **free on every plan, including the free trial**. Generating costs **1 credit per image**, and **2 credits per image** when a reference photo is attached. Extra reference photos on the same image do not add more. Making a new version of an ad costs **1 credit**. Recreating a saved ad for a brand costs **1 credit**, and editing an image costs **1 credit**. An Instagram post costs the same as in the app. Verdicts are charged at the real model cost, with no markup. Everything else is free: browsing your brands, folders and Knowledge Base, managing tasks and projects, and adding or editing Knowledge Base documents.
 
 ## What you need
 
@@ -17,6 +17,8 @@ https://app.raddivus.com/api/mcp
 ```
 
 - The Raddivus **client id for your assistant**, listed in each section below. Each assistant has its own.
+
+The same steps are in Raddivus under **Settings → Integrations → Connected assistants**: pick your assistant and copy each line with one click.
 
 ## Connect your assistant
 
@@ -58,6 +60,26 @@ https://app.raddivus.com/api/mcp
       </Step>
     </Steps>
   </Tab>
+  <Tab title="Codex">
+    <Steps>
+      <Step title="Add the server and sign in">
+        Run this in your terminal. It pins the sign-in port to 8080, which Raddivus expects.
+
+        ```bash
+        codex mcp add raddivus --url https://app.raddivus.com/api/mcp --oauth-client-id 35a41440-23e1-4c21-b65b-49a7b1093aba -c mcp_oauth_callback_port=8080
+        ```
+
+        Codex opens Raddivus in your browser. Sign in, check that the page names **127.0.0.1**, and press **Allow**.
+      </Step>
+      <Step title="Sign in again later">
+        If Codex ever asks you to sign in again, run this:
+
+        ```bash
+        codex mcp login raddivus -c mcp_oauth_callback_port=8080
+        ```
+      </Step>
+    </Steps>
+  </Tab>
   <Tab title="Cursor">
     <Steps>
       <Step title="Add Raddivus to mcp.json">
@@ -84,17 +106,17 @@ https://app.raddivus.com/api/mcp
   <Tab title="Perplexity">
     <Steps>
       <Step title="Add a custom connector">
-        In Perplexity, add a custom connector, choose a **Remote** server and **OAuth** sign-in, and paste the address.
+        In Perplexity, open **Plugins** in the sidebar, then **Add custom → Add MCP connector** and choose **Remote**. Name it **Raddivus** and paste the address. For an organization, an admin picks **Custom connector** under **Organization settings → Connectors**.
       </Step>
       <Step title="Paste the client id">
-        Paste this client id and leave the secret blank.
+        Under **Advanced**, set **Authentication** to **OAuth**, paste this client id and leave the secret blank.
 
         ```text
         9227e94b-b79c-4747-a190-a30d14d931c1
         ```
       </Step>
       <Step title="Sign in and allow">
-        Perplexity opens Raddivus. Sign in, check that the page names **perplexity.ai**, and press **Allow**.
+        Tick the acknowledgement and press **Add**, then select the Raddivus card. Perplexity opens Raddivus: sign in, check that the page names **perplexity.ai**, and press **Allow**.
       </Step>
     </Steps>
   </Tab>
@@ -112,17 +134,23 @@ https://app.raddivus.com/api/mcp
 - Add new documents to a brand's Knowledge Base, and rename or rewrite existing ones (see below).
 - List a brand's people, projects and tasks, filtered like the Tasks page (status, priority, platform, assignee, project, due date), and read a task with its comments and pictures or a project with its phases, progress and updates.
 - Create tasks (up to 50 at once, with sub-tasks, assignees, due dates and repeats), edit them, comment and mention teammates.
+- Read a brand's custom task fields and, on VIP, add or change fields and fill them on tasks (see below).
 - Create and edit projects, turn a task into a project, and save weekly updates and recaps.
 - Delete tasks, projects, comments, pictures, phases and project updates (see below).
 - Check your plan and credits.
 - Generate new ad images for a brand, and make a new version of an ad you generated.
+- Use up to 4 of your own photos when it generates ads (see below).
+- Recreate a saved ad or a Knowledge Base image as a new ad for a brand.
+- Edit one of your generated ads with an instruction, such as "change the background to a kitchen and remove the price".
 - Save an ad to one of your folders.
 
-It cannot publish anything, change your brand profile, delete ads or Knowledge Base documents, or buy credits.
+It cannot publish anything, schedule a post, change your brand profile, delete ads or Knowledge Base documents, or buy credits.
 
 **Tasks and projects** need a plan that includes Tasks. The assistant has exactly your rights: it sees the tasks and projects you see, and can delete only what you could delete in Raddivus. Before it deletes more than 10 tasks, tasks with sub-tasks, or any project, it first tells you how much would be removed, and deletes only when it asks again with those numbers. When it rewrites a brief or a document it gets back the old text, so it can put it back. Teammates you assign or mention get the same notices as when you do it yourself.
 
-**Writing to your Knowledge Base** follows the same rules as the app. The account owner and admins can create and edit documents on every brand through their assistant; a team member can do so on the brands an owner or admin picked for them under **Knowledge base editing**, and is otherwise told to ask an owner or admin. Writing is free. The assistant writes in markdown and you get a normal document you can open and edit in Raddivus: headings, lists, tables, links and formatting are kept, pictures are left out. Each brand still holds up to 20 items, and uploaded files such as PDFs can be read but not edited.
+**Custom fields on tasks.** The assistant can list a brand's task fields and read any field on a task, on every plan that includes Tasks. On VIP it can also add, rename and archive fields, fill a field (an option by its name, a long field in parts), empty one, and fill fields while it creates or edits tasks. Writing a field never changes the brief. A private field you are not allowed to see does not exist for your assistant either.
+
+**Writing to your Knowledge Base** follows the same rules as the app. The account owner and admins can create and edit documents on every brand through their assistant; a team member can do so on the brands an owner or admin picked for them under **Knowledge base editing**, and is otherwise told to ask an owner or admin. Writing is free. The assistant writes in markdown and you get a normal document you can open and edit in Raddivus: headings, lists, tables, links and formatting are kept, pictures are left out. New documents count toward your account's knowledge base space and are refused when it is full (editing a document never is), and uploaded files such as PDFs can be read but not edited.
 
 **One request makes at most 12 images** (variations × ad types × angles). A bigger request is refused before anything is charged, and the assistant asks you for fewer. Images usually come back in the same answer; when they take longer, the assistant checks back on its own.
 
@@ -130,7 +158,59 @@ It cannot publish anything, change your brand profile, delete ads or Knowledge B
   If an image job fails, or is still not finished after about 7 minutes, Raddivus refunds exactly what it charged, once. You see the refund in **Settings → Credits**.
 </Info>
 
-The images the assistant shows you are links to the files, so they stay in the assistant's chat history like any link you paste there.
+The images the assistant shows you are links that open without signing in, so they stay in the assistant's chat history like any link you paste there. Each link opens that one picture only, and stops working when you delete the ad or picture, when you disconnect that assistant, or when you leave (or are removed from) the team the picture belongs to. Every other address for that picture needs your login.
+
+### Your own photos, recreating an ad and editing an image
+
+The assistant can only use pictures that are already in Raddivus: an image in the brand's Knowledge Base, an ad you saved, or one of your generated ads. It cannot use a web address or a photo pasted into the chat. To use a client's photos, upload them to the brand's Knowledge Base once in Raddivus, then ask the assistant to use them.
+
+- **Your own photos.** When it generates ads, the assistant can attach up to 4 photos, each with a role: product, person, style, background or logo. A logo is placed on the ad as it is. To find a photo, the assistant can list the pictures in the brand's Knowledge Base, so you can say "use the logo in its Knowledge Base" without giving the file name. An image with one or more photos costs 2 credits instead of 1.
+- **Recreate an ad.** Point the assistant at a saved ad (for example one you saved from the Ad Library) or a Knowledge Base image, and it makes a new version for your brand with the Ad Copier. 1 credit.
+- **Edit an image.** Give the assistant one of your generated ads and an instruction. The result is a new ad; the original stays as it was. 1 credit.
+
+Edited and recreated ads belong to your account, like every other ad made for a brand, so your teammates see them and nothing is lost when someone leaves the team. If the assistant answers "Add that picture to the brand's Knowledge Base first.", the picture is not in Raddivus yet, or it is not one you can see.
+
+## Read your Meta ad accounts
+
+On Professional and VIP plans, a connected assistant can read the Meta ad accounts linked to brands you can see. It is read-only: it can't pause ads, change budgets or create ads.
+
+What it can read:
+
+- Each ad account's currency, time zone and connection health.
+- Spend, reach, clicks, click rate, cost per click, cost per thousand views and results for any dates, with the period before beside them. The same numbers come per campaign, ad set or ad, and ads come with their picture, headline and text.
+- Day-by-day numbers.
+- Campaigns, ad sets and ads, with their budgets and status.
+- Who each ad set reaches: places by name (included, excluded, and any radius), age, gender, placements and audiences, with a one-line summary.
+- Where each ad sends people: its link, link parameters, button and format, with every headline, text and description it rotates. For an instant form it shows the form's ID; the form's name is not available yet.
+- Who changed what and when, up to 90 days back. The assistant can go through every change page by page, look at one campaign, ad set or ad, or one kind of change, and a targeting change shows what it was before and after.
+- Leads, split into instant forms and website, and whether each website pixel fired in the last 24 hours.
+- Current alerts.
+
+The numbers are read from Meta when you ask, and dates follow the ad account's own time zone. Ad pictures are Meta links that stop working after a few hours.
+
+Reading ad accounts is free. It costs no credits.
+
+Try asking things like:
+
+- "How did Nordic Bakery's ads do last week compared to the week before?"
+- "Which ads spent the most this month?"
+- "Any problems on my ad accounts this morning?"
+- "Which towns is my spring ad set targeting, and where do its ads send people?"
+- "What changed on that ad set's targeting this week?"
+
+## Ad verdicts and recommendations
+
+On Professional and VIP, an assistant can ask for Raddivus's own verdict on each active ad, for the last 7, 14 or 30 days. An ad that has not run long enough, or does not have enough data, is "too early", not a guess that it is losing. If the weekly review cannot be read, the assistant says so instead of saying nothing changed. Verdicts are charged at the real model cost, with no markup.
+
+On every plan, including the trial, an assistant can read the recommendations Raddivus wrote, for one brand or for every brand that person can see. Applied and dismissed recommendations come back as the 100 newest, and the answer says when there are more. Applying or dismissing one changes it for the whole team, the same as the buttons on Home, and does not change anything in Meta. A recommendation on a brand that person cannot see is refused. Refreshing is the same once-a-day run as Home's Refresh, shared by the team. The assistant answers at once and says to check back, because a run takes a few minutes. If that run fails, the next time the assistant reads recommendations it says the last refresh failed. Recommendations are free.
+
+## Instagram posts
+
+On Professional and VIP the assistant can write one Instagram post: an image, a carousel, a story, or a 15–30 second reel script, with its caption. A carousel comes back as one block of copy per slide. A reel comes back as the scenes and the caption. It costs the same as writing that post in the app. It cannot publish the post or put it on the calendar as a scheduled post.
+
+Try asking things like:
+
+- "Write a reel script for Saturday's flash day."
 
 ## On a team
 
@@ -147,6 +227,9 @@ Changing your Raddivus password also disconnects every assistant on your login. 
 <AccordionGroup>
   <Accordion title="The assistant says assistant access is in a limited preview">
     Assistant access is opening to accounts gradually. Try again later, or use Raddivus at app.raddivus.com.
+  </Accordion>
+  <Accordion title="The assistant says Instagram Content is unavailable on my plan">
+    Instagram Content is on Professional and VIP. See your plan under **Settings → Billing**. Nothing is created and nothing is charged.
   </Accordion>
   <Accordion title="The assistant says tasks and projects are not part of my plan">
     Tasks and projects through the assistant follow the same plans as the Tasks page. See your plan under **Settings → Billing**.

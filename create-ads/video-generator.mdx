@@ -1,61 +1,84 @@
 ---
-title: "Video Generator"
-description: "Generate short AI video ads from a script: choose duration, aspect ratio, style, and subject, then download your finished MP4."
+title: "Video ads"
+description: "Make short AI video ads from a script inside the Ad Generator: pick Video, choose the model, shape and length, then download your finished MP4."
 ---
 
-The Video Generator creates short AI-powered video ads. You provide a script and a few choices, and the AI produces a finished clip in the background. It is powered by Kling AI.
+Video ads are made in the [Ad Generator](/create-ads/ad-generator). You write a script and pick a few options, and the AI produces a finished clip in the background. You choose which AI video model makes it.
 
-**Where:** sidebar → **Video**. **Cost:** 15 credits per video. **Plans:** all.
+**Where:** sidebar → **Ad Generator** → **Video**. **Cost:** depends on the model and the length (from 3 credits). **Plans:** all.
+
+<Warning>
+  Video is not ready yet. Picking **Video** shows "The video backend is
+  pending. Video is not ready yet. Nothing was charged." and Send stays off.
+  No credits are taken. The steps below describe how it works once video
+  opens.
+</Warning>
 
 <img src="/images/concept-video-generator.svg" alt="Illustration of generating a short AI video ad from a script" noZoom />
 
-## Generate a video
+## Make a video
 
 <Steps>
-  <Step title="Pick your brand and basics">
-    Select your brand, confirm the business name and industry (required), and
-    add a location if relevant.
+  <Step title="Pick Video">
+    Open the Ad Generator and pick **Video** on the left of the prompt box.
+    The old Video page opens it here with Video already picked.
   </Step>
   <Step title="Write the script">
-    Describe what the video should show. Be specific about scenes, actions, and
-    any dialogue.
+    The box asks you to describe your video and include the script. Be
+    specific about scenes, actions and any dialogue.
   </Step>
-  <Step title="Choose the format">
-    Pick a duration (12, 16, or 20 seconds) and an aspect ratio (16:9, 9:16,
-    1:1, or 4:5).
+  <Step title="Choose the model, shape and length">
+    The first chip picks the video model. The next chips show only the
+    shapes and lengths that model can make, and the length menu shows each
+    length's price. If you switch models, your shape and length stay when the
+    new model offers them; otherwise they move to what it offers and a short
+    note tells you what changed.
+    Press **+** to add one reference picture, used as the first frame.
   </Step>
-  <Step title="Set the style and subject">
-    Choose a video style (UGC, cinematic, product demo, testimonial, or before &
-    after) and subject details. Optionally upload a reference image to guide the
-    look.
-
-    {/* SCREENSHOT TODO: the Video Generator script and options form */}
+  <Step title="Set the style and the person (optional)">
+    The gear holds the video style, the person in the video, and whether to
+    make several scenes.
   </Step>
-  <Step title="Generate">
-    Click **Generate video**. A placeholder card appears while it renders.
+  <Step title="Press Send">
+    The price beside Send is exactly what is charged. A tile appears while
+    the video is made.
   </Step>
 </Steps>
 
-## What happens after you click Generate
+## What happens after you press Send
 
-Video generation takes about 2 to 5 minutes and runs in the background. You do not need to wait on the page. When the video is ready, the card updates and you are notified. You can then preview it inline and download the MP4.
+A video takes a few minutes and is made in the background. You can close the page: the video keeps being made and lands in History when it is ready, where you can play it and download the MP4.
 
-{/* SCREENSHOT TODO: a generated video result card with inline preview and download button */}
+## What a video costs
+
+The price depends on the model and the length, and is never less than 3 credits. The length menu shows each price before you send.
+
+| Model | Lengths | Shapes | Credits |
+| --- | --- | --- | --- |
+| Kling 3.0 | 5, 10 or 15 seconds | 9:16, 16:9, 1:1 | 9, 18 or 26 |
+| Veo 3.1 Lite | 4, 6 or 8 seconds | 9:16, 16:9 | 3 |
+
+Both models make video with sound.
 
 <Warning>
-  A video costs **15 credits**, much more than an image ad (1 credit). Check
-  your balance before you start, since you need at least 15 credits to generate.
+  A video costs more than an image ad (1 credit). If you do not have enough
+  credits, pressing Send shows how many you need and charges nothing. If a
+  video fails, or is still not finished after 30 minutes, its credits come
+  back automatically, once.
 </Warning>
 
 ## Troubleshooting
 
 <AccordionGroup>
   <Accordion title="It is taking a while">
-    Video takes longer than images, typically 2 to 5 minutes. Leave the page if
-    you like, the status is saved and you will be notified when it finishes.
+    Video takes longer than images, usually a few minutes. Leave the page if
+    you like; the video keeps being made and appears in History.
   </Accordion>
   <Accordion title="I can only make one at a time">
-    Unlike images, video has no variations option. Each request produces one
-    video.
+    Unlike images, a video has no number of ads. Each Send makes one video.
+  </Accordion>
+  <Accordion title="Video is locked">
+    If your plan does not include video, the Video side shows as locked with an
+    **Upgrade** link.
   </Accordion>
 </AccordionGroup>

@@ -5,7 +5,7 @@ description: "Get plain-language campaign insights from your Meta Ads account, a
 
 The AI Agent is a conversational assistant connected to your Meta Ads account. You ask questions and give instructions in plain language. It reads your campaign data, explains what is happening, and can make changes to your account, always with your approval first.
 
-**Where:** sidebar → **Agent**. **Cost:** free to chat (some actions like image generation cost 1 credit). **Plans:** Professional and VIP (Starter does not include the AI Agent).
+**Where:** sidebar → **Agent**. **Cost:** chat is billed by usage, and a short question often costs less than one credit (some actions like image generation cost 1 credit each). **Plans:** Professional and VIP (Starter does not include the AI Agent).
 
 Recommended reading order: start with [Permissions](/ai-agent/permissions), then [Approvals](/ai-agent/approvals), then [Model tiers](/ai-agent/model-tiers), and finally [Max features](/ai-agent/pro-features). To see how the agent learns about you over time, read [What the agent remembers](/ai-agent/memory).
 
@@ -43,7 +43,15 @@ These chats are listed under your brand's name in the chat list. After you conne
 
 **Modify your account (requires approval):** pause or resume campaigns and ads, and change campaign budgets.
 
+**Build Meta ads and read Meta's diagnostics (coming soon):** campaigns, ad sets and ads created paused on approval cards, and answers from Meta's own tools. See [Build and diagnose Meta ads](/ai-agent/meta-ads).
+
 **Generate creatives (requires approval, costs credits):** generate new ad images (1 credit each) with the same engine as the [Ad Generator](/create-ads/ad-generator), create variations of an existing ad (1 credit each) like the [Ad Copier](/create-ads/ad-copier), and upload creatives to Meta (free). Uploaded ads are always created **paused**.
+
+## It asks before it guesses, and checks before it answers
+
+**One question when it is not sure what you mean.** Ask the agent to change or create something and, if it cannot tell which thing you mean ("pause it" when two campaigns were just discussed), it asks you one short question with the likely answers to click. Nothing is set up in that reply. It reads the conversation first, so "pause it" right after you talked about one campaign just works. It never asks right after you approve something, or when your message already answers its question, whether you clicked an answer or typed it. If no ad account is connected, it can still show you the card to connect one.
+
+**A check before you see the reply.** When a reply sets something up for you (an approval card, a saved ad, a task plan, a Knowledge document), the agent checks it against what you asked: the right campaign or ad, every part of the request, the limits you gave (including ones the agent remembers, or that you said long ago in the chat; a daily budget is compared exactly with a daily cap in your account's currency, and any other cap, such as a monthly one or one in another currency, gets a closer look), and that it never says something is done when it is only waiting for your approval. Saying something was already that way, such as "already paused", is fine. If something is missing, it takes one more short try, and an approval card for the wrong campaign, or over a limit you set, is taken away before you ever see it. A request that runs out of steps gets the same extra try. If it still falls short, the reply ends with a short note that it may not have finished everything and asks you to say what is missing. The check adds a moment to these replies, and the extra try, when it happens, takes about as long as the first answer did. The check and the extra try cost no credits, and every change still waits for your [approval](/ai-agent/approvals). Replies that only answer a question are shown as they are written.
 
 ## How answers are laid out
 
@@ -62,11 +70,32 @@ In the chat box, start a line with `- ` or `1. ` to write a list.
 
 Type `@` and pick a [project](/collaborate/projects) to hand the agent that project's name and custom instructions. The agent can also read the project's state, dates, brief, phases, tasks, documents and latest updates, so it can answer "what's late on this project?". It only sees projects you are on.
 
+Names with spaces work too: keep typing after `@` ("@Ads Approved") and the list stays open while your words still match something.
+
 ## Adding files and pictures
 
 In the chat box (on Home or the Agent page), open the **+** menu and choose **Upload files**, or drag files from your computer and drop them anywhere on the page: while you drag, the chat box shows a moving dashed outline and "Drop files to add to chat". You can also paste a picture with Ctrl or Cmd+V. The agent can look at pictures (PNG, JPG, WebP) and read PDFs, spreadsheets (XLSX, CSV) and text files (TXT, JSON), up to 5 files per message; a file it cannot read is turned away with a message saying why.
 
+A scanned PDF (pages that are pictures, with no text in them) is read too, up to 20 pages. Old Excel files (.xls) are not taken: save them as .xlsx or .csv first. If a file cannot be read once it is sent, the agent tells you why (too large, damaged, a scan that is too long) and suggests a kind of file the chat accepts, instead of guessing what it says.
+
+Files stay searchable for the rest of the conversation, so you do not have to attach them twice. After its reply the agent keeps a short note about each file and makes the whole file searchable, scans and pictures included. Later in the same chat, ask anything about any file you attached and the agent finds the passages that answer it and tells you the page; a short file, or a range of pages you name, it simply opens again.
+
+Files are kept for 60 days, or until you delete the chat. After 60 days the agent can no longer open or search a file in that chat and asks you to attach it again. The message you sent still shows the file's name, marked "no longer kept". Your files are private to you, never shared with teammates; to share a document with your team, add it to the brand's [Knowledge Base](/brands/knowledge-base).
+
+Making a file searchable is billed after the reply, by usage, like the reply itself: well under a tenth of a credit for a normal PDF, about 0.15 credit for a 20-page scan. Each search the agent runs later costs a tiny fraction of a credit.
+
 Before you send, each picture sits above your message as a small pill with its name (hover it for the × to remove it). Once sent, it shows large in the conversation. Click any picture to see it full size and step through the others in that message with the arrows (or your arrow keys); the × on the picture's corner, or Escape, closes it.
+
+## Your unsent message waits for you
+
+Anything you type to the agent and have not sent yet is kept. Reload the page, close the browser, or sign in on another computer or phone, and it is back in the chat box as you left it: mentions still shown as chips, line breaks kept, and attached files and picked saved ads back above it with their pictures. It is already there when the page appears.
+
+- **One per chat.** Every chat keeps its own unsent message. The chat box on Home and the Agent's new chat box share one per brand, so you can start typing on Home and finish on the Agent page. Switching brand shows that brand's own.
+- **Files are kept, not uploaded twice.** A file is saved the moment you attach it, so it comes back after a reload and goes with the message when you press Send. Take it off with the × and it is deleted. A picked saved ad that was deleted, or is no longer shared with you, drops out quietly.
+- **It goes away on its own.** Sending the message clears it, and so does emptying the box. A message you leave untouched for 2 days is deleted, with any of its files you never sent. Files you did send stay with the chat.
+- **Only you see it.** Teammates never see what you have not sent. If you edit the same unsent message on two devices, the last edit wins; an open tab does not update by itself.
+
+This costs no credits. The chat beside a task (**Ask Raddivus**) is not included: its box is filled by the task.
 
 ## Copying a message keeps its mentions
 
@@ -85,13 +114,45 @@ Two things to know:
 
 Editing costs nothing by itself. Sending the edited message is a normal turn, billed exactly like any other message, and moving between versions you already have is free.
 
+## Replies keep going when you leave
+
+Once you send a message, the agent keeps working on its reply even if you close the tab, switch to another chat, start a new chat or lose your connection.
+
+- **In your chat history**, a chat that is still being written shows **Working…** with a small spinner in place of its time. It goes back to the time as soon as the reply is done.
+- **Open that chat again** and you see where the agent is: the step it is on, the tool it is using, and its plan if it made one. The full reply appears on its own the moment it finishes, with no need to refresh.
+- **One reply at a time per chat.** While a reply is being written, that chat will not take a second message or an edit. Every other chat still works, and you can start a new one at the same time.
+
+### Stopping a reply
+
+Press **Stop** at any time, in the chat you are in or after coming back to it. The agent stops working straight away, not just on your screen, and the chat shows "You stopped this reply" with whatever it had written so far.
+
+Turning on web search costs nothing, and replies that finish normally have no web search fee. If you press Stop, you are charged only for the work that finished. If a web search had already finished, that charge can include the search fee. If nothing had finished yet, you pay nothing.
+
+If a reply is ever cut off by a problem on our side, the chat says so and asks you to send your message again.
+
+### Sending while the agent works
+
+You do not have to wait for a reply to finish. Type your next message and press Enter (or the arrow, which replaces the Stop button while there is text in the box): it shows in the chat under the reply, greyed, with **Sends next**, and the message box is free again. When the reply finishes, or when you stop it, your message sends by itself.
+
+- **Change your mind.** The pencil puts the waiting message back in the box to change it, and the cross removes it. If you press Stop while a message is waiting, it sends a few seconds later; remove it first if you want everything to halt.
+- **One waiting message per chat.** Pressing Enter again adds the new text to it, so it goes out as one message and one reply.
+- **Type "stop" to stop.** A message that is only stop, cancel, please stop, pare, parar, cancelar or detener stops the reply, like the Stop button. It is not sent and costs nothing. A longer message, such as "stop, wrong account", waits like any other.
+- **Other chats.** You can open another chat while a message waits. It still sends when its reply ends, as long as the Agent page stays open in your browser.
+- **When it does not send.** If the reply fails, ends with a question or an approval card, or you run out of credits, your message is not sent and goes back in that chat's message box. If your connection drops while it is being sent and the reply did not start, it goes back there too. If you reload or leave the Agent page before the reply ends, it is kept there as an unsent message too.
+
+A waiting message costs nothing until it sends; its reply is charged like any other.
+
 ## Talking instead of typing
 
-The chat box on the Agent page and on Home has a microphone beside Send. Click it, allow your browser to use the microphone the first time, and speak. A small pill shows a stop mark, how long you have been talking, and marks that move with your voice (they lie flat while you are silent). Click the pill to stop; it also stops by itself after 5 minutes.
+The chat box on the Agent page and on Home has a microphone beside Send. Click it, allow your browser to use the microphone the first time, and speak. A small pill shows how long you have been talking and marks that move with your voice (they lie flat while you are silent), with an **×** on its left end and a tick on its right. Click the tick side to stop and keep what you said; it also stops by itself after 5 minutes.
+
+Said the wrong thing? Click the **×** (or press Esc) to throw the recording away. Nothing is written into the chat box, anything you had already typed stays, and you are not charged. Press the microphone to start again from 0:00. Once "Writing it down" shows, the recording is already on its way and can no longer be thrown away.
 
 While your words are on their way you see "Writing it down". Then they appear in the chat box where your cursor was, so you can fix anything before you press Send. Nothing is sent on its own. Names of your brand, services and tools are spelled the way you write them.
 
 If nothing was heard, or the words could not be written down, a line above the text says so, with **Try again** when the same recording can be sent again. You are not charged for that.
+
+If your browser or computer is blocking the microphone, the line tells you exactly where to switch it on: the site settings beside the address bar, or your computer's privacy settings (Windows or macOS). Change the setting and press **Try again**; when you allow it in the site settings, the line goes away by itself.
 
 Good to know:
 

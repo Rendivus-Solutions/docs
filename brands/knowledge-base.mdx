@@ -46,7 +46,8 @@ Your account has one pool of space, shared by every brand, every teammate and ea
 
 ## The list
 
-Your documents and files show as a list or a grid (the switch is at the top). The list has three columns: **Name**, **Uploaded By** and **Uploaded On**. **Sort** orders it by **Newest first**, **Oldest first** or **Name, A to Z**. A long list is split into pages: pick 5, 10, 20, 25 or 100 rows per page (10 to start) and move between pages at the bottom, where "1–10 of 14" says which items you are seeing out of how many. At the top right of the list, a thin bar shows how much of your account's knowledge base space is filled, with the words under it, for example "1.2 GB used · 48.8 GB left". The bar turns amber when the space is almost full and red when it is full. Hover over the dotted words, or tap them on a phone, to see your plan's total.
+Your documents and files show as a list or a grid (the switch is at the top). {/* #771: check the column names against the built list before merging. */}
+The list has three columns: **Name**, **Created by** and **Created on**. **Sort** orders it by **Newest first**, **Oldest first** or **Name, A to Z**. A long list is split into pages: pick 5, 10, 20, 25 or 100 rows per page (10 to start) and move between pages at the bottom, where "1–10 of 14" says which items you are seeing out of how many. At the top right of the list, a thin bar shows how much of your account's knowledge base space is filled, with the words under it, for example "1.2 GB used · 48.8 GB left". The bar turns amber when the space is almost full and red when it is full. Hover over the dotted words, or tap them on a phone, to see your plan's total.
 
 ## Folders
 
@@ -68,10 +69,9 @@ A folder you make is saved for the whole team: it stays when it is empty, after 
   <Step title="Write">
     Use the editor to add your content. Type `/` on an empty line to add a
     block: text, headings, lists, a quote, a code block, a divider, an image or
-    a table. It saves on its own a moment after you stop typing: the note on
-    the **Last updated** row reads **Saving…** as you type, then **Saved**. If
-    a save fails, the note says so and offers **Retry**. **Created on** and
-    **Last updated** read as "Just now", "Yesterday" or "3 days ago"; hover
+    a table. It saves on its own as you type: a small note reads **Saving…**, then
+    **Saved**. If a save fails, the note reads **Couldn't save** and offers
+    **Retry**. **Created on** and **Last edited** read as "Just now", "Yesterday" or "3 days ago"; hover
     the words for the exact date and time in your time zone.
   </Step>
   <Step title="Navigate">
@@ -92,6 +92,41 @@ the small ×: it turns into a red **Delete**, and a second click removes it.
 On a phone or tablet the × is always showing.
 
 **Auto-fill**, beside **+ Document**, is coming soon.
+
+{/* #771: the three sections below depend on screens that are still being built (the live page, the Share panel and page history). Check each line against the built screens before merging. */}
+
+## Write together
+
+Teammates in the same document see each other as they work. You see each person's face at the top (three faces, then a number for the rest), their cursor and selection in their own colour with their name, and their typing, including the title. One person's words never overwrite another's, and **Undo** takes back only your own changes. Click a face to jump to that person.
+
+- A face reads **Editing**, **Viewing** or, after 5 minutes without activity, **Idle**.
+- Up to 10 people can be in one document at once. The next person can read it, and can edit once someone leaves.
+- **Last edited** shows when the document last changed and who changed it.
+- If your connection drops, the note reads **Offline** or **Reconnecting…**. What you type stays in your browser and is sent when you are back.
+- If you lose the right to edit while you are inside, typing stops within seconds. If some of your words were not saved yet, **Save my copy** keeps them.
+- Deleting a document that someone else has open names them and asks you first. They are told, and can use **Save my copy**.
+- If you see **Raddivus was updated**, press **Refresh** to keep editing. Nothing you typed is lost.
+
+Writing together is free on every plan.
+
+## Share a document
+
+Press **Share** on a document to see who has access to the brand's Knowledge Base. You can also find **Share** and **Copy link** in the document's **…** menu, on the page or in the list.
+
+- **Can edit** and **Can view** are set for the whole brand, so the choice applies to every document in that brand. The account owner and admins can change it.
+- The account owner and admins can invite someone new by email. The invitation names the document and takes a team seat, and accepting it opens that document. While it is pending you can resend or cancel it. It expires after 7 days.
+- Anyone on the team can use **Send to teammates**. Each person gets a notification in Raddivus and an email that open the document. This changes nobody's access. You can send up to 30 times an hour.
+- Anyone on the team can use **Copy link**. A teammate who is signed out signs in first and then lands in the document.
+
+Guests cannot open documents. Someone who already has their own Raddivus workspace cannot be invited with that email address. Sharing is free on every plan.
+
+## Page history
+
+Click **Last edited** to see earlier versions of a document, with their dates and who made them. Changes made by Ask AI and by connected assistants are listed too, for example "Maria Santos via Ask AI".
+
+Open a version to read it, then press **Restore this version**. The document as it is now is saved as its own version first, so nothing is lost. People who can only view can look at history but cannot restore.
+
+History is kept for 90 days, and at least the newest 20 versions are always kept. It is free on every plan and does not count toward your space.
 
 ## Add a picture to a document
 
@@ -161,6 +196,7 @@ A member can edit only the brands you pick for them:
 </Steps>
 
 - A member without access can read the brand's knowledge base and open its documents, but sees no buttons to add, upload, rename, move or delete. To edit, they ask the account owner or an admin.
+- You can also change this from a document with **Share**. See [Share a document](#share-a-document).
 - Removing someone from the team removes their picks.
 - Deleting an item never removes a picture that another document of the brand still shows.
 

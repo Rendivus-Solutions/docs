@@ -130,6 +130,18 @@ Turning on web search costs nothing, and replies that finish normally have no we
 
 If a reply is ever cut off by a problem on our side, the chat says so and asks you to send your message again.
 
+### When the AI model does not finish a reply
+
+Now and then the AI model stops before it finishes a reply. The chat always says so plainly instead of showing half an answer as if it were complete.
+
+- **Cut short after it started answering.** You keep what it wrote, followed by "This reply was cut short because it got too long. Say "continue" and I will pick up where it stopped."
+- **Ran out of room before it started answering.** The chat says it ran out of room and asks you to try again, or to ask for a shorter answer.
+- **Stopped by the model's safety filter.** You see only "The AI model's safety filter stopped this reply, so I could not answer. Please rephrase your message and try again." Later replies in that chat no longer read that message or the files sent with it, so attach a file again if you still need it.
+
+In all three cases you are charged for what the model used, including lookups and Raddivus Max helper steps that finished, the same as for a finished reply. Document edits and approval cards it made before stopping stay. A reply that hits the time limit is still free, and a reply that stops for any other reason shows the usual error message and costs nothing.
+
+In Slack, an answer the model does not finish says it could not answer and costs nothing. If the safety filter stopped it, later answers in that Slack thread no longer read that question.
+
 ### Sending while the agent works
 
 You do not have to wait for a reply to finish. Type your next message and press Enter (or the arrow, which replaces the Stop button while there is text in the box): it shows in the chat under the reply, greyed, with **Sends next**, and the message box is free again. When the reply finishes, or when you stop it, your message sends by itself.

@@ -92,6 +92,7 @@
         "group": "Analytics and library",
         "pages": [
           "analytics/ad-analytics",
+          "analytics/instagram-insights",
           "analytics/ad-library"
         ]
       },

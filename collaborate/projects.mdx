@@ -27,7 +27,7 @@ You can also make a project from the **Project** menu in the Ad Generator or the
 
 ## The Projects list
 
-The list shows open projects first, then Done ones, with Archived projects folded away. Each row shows the project's state, its people and its progress:
+The list shows open projects first, then Done ones, with Archived projects folded away. A padlock before a name means the project is [private](#private-projects). Each row shows the project's state, its people and its progress:
 
 - **8/14 done**: tasks finished out of all its tasks.
 - **Days left** until the end date, and how many tasks are **overdue**.
@@ -101,13 +101,38 @@ In the [AI Agent](/ai-agent/overview), type `@` and pick a project from the **Pr
 
 ## Who sees a project
 
-A project has its own people. On a team account, only the people on a project, the account owner and admins can see it, its tasks and the ad runs made inside it. For everyone else it does not appear anywhere: not in pickers, history, the task list or the AI Agent.
+A project has its own people. On a team account, only the people on a project, the account owner and admins can see it, its tasks and the ad runs made inside it, unless it is [private](#private-projects). For everyone else it does not appear anywhere: not in pickers, history, the task list or the AI Agent.
 
-- Anyone on a project can add or remove people.
+- Anyone on a project can add or remove people. On a private project only the account owner can.
 - Someone taken off a project comes off its tasks.
 - Someone who leaves the team comes off every project. The project stays with the brand.
 
 Slack answers about tasks leave out tasks that belong to a project, because Slack cannot tell who is asking.
+
+## Private projects
+
+A private project is hidden from admins too. Only the account owner and the people on it can see it. It costs no credits and is on every plan.
+
+**Only the account owner** can make a project private or open it again, in one of two places:
+
+- On the project page, turn on **Private** in the details column. Raddivus asks you to confirm, both when you turn it on and when you turn it off.
+- When you create a project from the Tasks page, turn on **Private project**.
+
+What happens when you make a project private:
+
+- Admins who are not on it can no longer see it or its linked documents.
+- Its public task links stop working for good.
+- Anyone not on it comes off its tasks.
+- Ads made from its pictures move into it.
+
+Its tasks can only be assigned to the people on it and the account owner. The other people on it see **Private: Yes** and cannot change who is on the project.
+
+Sometimes Raddivus cannot make a project private and tells you why:
+
+- Ads made from its pictures are already in another private project. Delete those ads there, then try again.
+- The brand already has a private project with the same name. Rename one of them first.
+
+When you turn it off, admins see the project and everything in it again. Its old public task links stay off.
 
 ## Deleting a project
 

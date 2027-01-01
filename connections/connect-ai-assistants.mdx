@@ -18,7 +18,7 @@ https://app.raddivus.com/api/mcp
 
 - The Raddivus **client id for your assistant**, listed in each section below. Each assistant has its own.
 
-The same steps are in Raddivus under **Settings → Integrations → Connected assistants**: pick your assistant and copy each line with one click.
+The same steps are in Raddivus. Go to **Settings → Integrations → Bring your agent**, or press **Bring your agent** on Ad Analytics, then pick your assistant and copy each line with one click.
 
 ## Connect your assistant
 
@@ -145,7 +145,7 @@ The same steps are in Raddivus under **Settings → Integrations → Connected a
 - Save an ad to one of your folders.
 - On Professional, VIP and a trial, look at every client's Meta ad numbers at once and write a client report (see below).
 
-It cannot publish anything, schedule a post, change your brand profile, delete ads or Knowledge Base documents, or buy credits.
+It cannot publish new content, schedule a post, change your brand profile, delete ads or Knowledge Base documents, or buy credits. It can pause or turn on your Meta ads and change budgets only after you [allow it](#let-an-assistant-change-your-meta-ads).
 
 **Tasks and projects** need a plan that includes Tasks. The assistant has exactly your rights: it sees the tasks and projects you see, and can delete only what you could delete in Raddivus. Before it deletes more than 10 tasks, tasks with sub-tasks, or any project, it first tells you how much would be removed, and deletes only when it asks again with those numbers. When it rewrites a brief or a document it gets back the old text, so it can put it back. Teammates you assign or mention get the same notices as when you do it yourself.
 
@@ -183,7 +183,7 @@ Edited and recreated ads belong to your account, like every other ad made for a 
 
 ## Read your Meta ad accounts
 
-On Professional, VIP and a trial, a connected assistant can read the Meta ad accounts linked to brands you can see. It is read-only: it can't pause ads, change budgets or create ads.
+On Professional, VIP and a trial, a connected assistant can read the Meta ad accounts linked to brands you can see. Reading changes nothing. To let an assistant pause ads or change budgets, see [below](#let-an-assistant-change-your-meta-ads). It cannot create ads.
 
 What it can read:
 
@@ -208,6 +208,30 @@ Try asking things like:
 - "Any problems on my ad accounts this morning?"
 - "Which towns is my spring ad set targeting, and where do its ads send people?"
 - "What changed on that ad set's targeting this week?"
+
+## Let an assistant change your Meta ads
+
+An assistant can pause or turn on campaigns, ad sets and ads, and change a daily or lifetime budget. It is free on every plan and stays off until you turn it on.
+
+Before you start, you need a Meta ad account linked to a brand, a connected assistant, and to be the account owner or an admin.
+
+1. Open the brand in Raddivus, then go to **Settings → Integrations**.
+2. Under **What agents can change**, turn on **Assistants may pause and turn ads on** for the ad account.
+3. To allow budget changes too, turn on **Assistants may change budgets**.
+4. Turn on **Always allow, without asking first**.
+
+<Warning>
+  For now, an outside assistant can only make changes when **Always allow** is on, because Raddivus has no place to approve its changes yet. With it on, no approval in Raddivus is asked for. Turn it off at any time to stop new changes.
+</Warning>
+
+The switches apply to your whole team. Only the owner and admins can move them, and only their assistants can make changes.
+
+The assistant shows a preview first and changes Meta only when it confirms that preview. If the ads moved in the meantime, nothing is changed and it has to preview again. Each change is listed on Ad Analytics under **Recent account changes**, with the person and the assistant.
+
+Try asking things like:
+
+- "Pause the spring campaign for Nordic Bakery."
+- "Raise the daily budget of my retargeting ad set to 40 euros."
 
 ## Every client at once, and client reports
 
@@ -265,11 +289,11 @@ Try asking things like:
 
 ## On a team
 
-Each person connects their own assistant to their own login, and it sees only what that person sees. Credits come from the account's shared balance, and the credit history shows who spent them. The account owner and admins see every connection on the account under **Settings → Integrations → Connected assistants**; a member sees only their own.
+Each person connects their own assistant to their own login, and it sees only what that person sees. Credits come from the account's shared balance, and the credit history shows who spent them. The account owner and admins see every connection on the account under **Settings → Integrations → Connected agents**; a member sees only their own.
 
 ## Disconnect an assistant
 
-Open **Settings → Integrations → Connected assistants** and press **Revoke** next to the connection. The assistant stops on its very next request. To use it again, connect it from the assistant.
+Open **Settings → Integrations → Connected agents**, press **Connected** on the assistant and choose **Disconnect**, then press again to confirm. The assistant stops on its very next request. To use it again, connect it from the assistant.
 
 Changing your Raddivus password also disconnects every assistant on your login. Signing out of Raddivus in your browser does not.
 
@@ -289,7 +313,7 @@ Changing your Raddivus password also disconnects every assistant on your login. 
     Browsing still works, but generating is paused until your plan is active. See your plan under **Settings → Billing**.
   </Accordion>
   <Accordion title="The assistant asks me to connect again">
-    The connection was revoked, or your password was changed. Connect it again from the assistant.
+    The assistant was disconnected, or your password was changed. Connect it again from the assistant.
   </Accordion>
   <Accordion title="Sign-in fails with a redirect or client error">
     Check that you pasted the client id for **your** assistant (each one is different). In Claude Code, the `--callback-port 8080` part is required.
